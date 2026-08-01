@@ -1,0 +1,168 @@
+{
+  "ver": "2.3.0",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "bb7eb742-f700-4c64-80f4-e1b8b7b7972c",
+  "files": [
+    "__original-animation-0.cconb"
+  ],
+  "subMetas": {
+    "c6e33": {
+      "importer": "gltf-mesh",
+      "uuid": "bb7eb742-f700-4c64-80f4-e1b8b7b7972c@c6e33",
+      "displayName": "",
+      "id": "c6e33",
+      "name": "Cube.002.mesh",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.1.0",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "bf318": {
+      "importer": "gltf-animation",
+      "uuid": "bb7eb742-f700-4c64-80f4-e1b8b7b7972c@bf318",
+      "displayName": "",
+      "id": "bf318",
+      "name": "Hop mo khoa.animation",
+      "userData": {
+        "gltfIndex": 0,
+        "wrapMode": 2,
+        "sample": 30,
+        "span": {
+          "from": 0,
+          "to": 1
+        },
+        "events": []
+      },
+      "ver": "1.0.16",
+      "imported": true,
+      "files": [
+        ".cconb"
+      ],
+      "subMetas": {}
+    },
+    "438fe": {
+      "importer": "gltf-skeleton",
+      "uuid": "bb7eb742-f700-4c64-80f4-e1b8b7b7972c@438fe",
+      "displayName": "",
+      "id": "438fe",
+      "name": "UnnamedSkeleton.skeleton",
+      "userData": {
+        "gltfIndex": 0,
+        "jointsLength": 3
+      },
+      "ver": "1.0.1",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "7d6ab": {
+      "importer": "texture",
+      "uuid": "bb7eb742-f700-4c64-80f4-e1b8b7b7972c@7d6ab",
+      "displayName": "",
+      "id": "7d6ab",
+      "name": "base_color_texture.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": false,
+        "imageUuidOrDatabaseUri": "db://assets/Map/Model/Hop mo khoa/Textures/Hop mo khoa nhan vien.png"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "a8b8b": {
+      "importer": "gltf-material",
+      "uuid": "bb7eb742-f700-4c64-80f4-e1b8b7b7972c@a8b8b",
+      "displayName": "",
+      "id": "a8b8b",
+      "name": "Hop mo khoa nv.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "4563c": {
+      "importer": "gltf-scene",
+      "uuid": "bb7eb742-f700-4c64-80f4-e1b8b7b7972c@4563c",
+      "displayName": "",
+      "id": "4563c",
+      "name": "Hop mo khoa.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.12",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [
+      {
+        "name": "base_color_texture",
+        "uri": "db://assets/Map/Model/Hop mo khoa/Textures/Hop mo khoa nhan vien.png"
+      }
+    ],
+    "legacyFbxImporter": false,
+    "animationImportSettings": [
+      {
+        "name": "Hop mo khoa",
+        "duration": 1,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "Hop mo khoa",
+            "from": 0,
+            "to": 1,
+            "wrapMode": 2
+          }
+        ]
+      }
+    ],
+    "redirect": "bb7eb742-f700-4c64-80f4-e1b8b7b7972c@4563c",
+    "assetFinder": {
+      "meshes": [
+        "bb7eb742-f700-4c64-80f4-e1b8b7b7972c@c6e33"
+      ],
+      "skeletons": [
+        "bb7eb742-f700-4c64-80f4-e1b8b7b7972c@438fe"
+      ],
+      "textures": [
+        "bb7eb742-f700-4c64-80f4-e1b8b7b7972c@7d6ab"
+      ],
+      "materials": [
+        "bb7eb742-f700-4c64-80f4-e1b8b7b7972c@a8b8b"
+      ],
+      "scenes": [
+        "bb7eb742-f700-4c64-80f4-e1b8b7b7972c@4563c"
+      ]
+    },
+    "fbx": {
+      "smartMaterialEnabled": false
+    }
+  }
+}

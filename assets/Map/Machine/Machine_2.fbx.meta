@@ -1,0 +1,79 @@
+{
+  "ver": "2.3.0",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "d5c802cd-195f-4b6c-859b-aee6b53da123",
+  "files": [],
+  "subMetas": {
+    "70943": {
+      "importer": "gltf-scene",
+      "uuid": "d5c802cd-195f-4b6c-859b-aee6b53da123@70943",
+      "displayName": "",
+      "id": "70943",
+      "name": "Machine_2.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.12",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "4e629": {
+      "importer": "gltf-mesh",
+      "uuid": "d5c802cd-195f-4b6c-859b-aee6b53da123@4e629",
+      "displayName": "",
+      "id": "4e629",
+      "name": "Cube.037.mesh",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.1.0",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "0e10c": {
+      "importer": "gltf-material",
+      "uuid": "d5c802cd-195f-4b6c-859b-aee6b53da123@0e10c",
+      "displayName": "",
+      "id": "0e10c",
+      "name": "Material_Map 1-2_F.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "legacyFbxImporter": false,
+    "redirect": "d5c802cd-195f-4b6c-859b-aee6b53da123@70943",
+    "assetFinder": {
+      "meshes": [
+        "d5c802cd-195f-4b6c-859b-aee6b53da123@4e629"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "d5c802cd-195f-4b6c-859b-aee6b53da123@0e10c"
+      ],
+      "scenes": [
+        "d5c802cd-195f-4b6c-859b-aee6b53da123@70943"
+      ]
+    },
+    "fbx": {
+      "smartMaterialEnabled": false
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "ver": "2.3.0",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "cf57b850-83f4-4755-8081-b9dd4e07b70d",
+  "files": [],
+  "subMetas": {
+    "1653e": {
+      "importer": "gltf-mesh",
+      "uuid": "cf57b850-83f4-4755-8081-b9dd4e07b70d@1653e",
+      "displayName": "",
+      "id": "1653e",
+      "name": "Scene.207.mesh",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.1.0",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "48b02": {
+      "importer": "gltf-embeded-image",
+      "uuid": "cf57b850-83f4-4755-8081-b9dd4e07b70d@48b02",
+      "displayName": "",
+      "id": "48b02",
+      "name": "base_color_texture.image",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.3",
+      "imported": true,
+      "files": [
+        ".json",
+        ".png"
+      ],
+      "subMetas": {}
+    },
+    "7d6ab": {
+      "importer": "texture",
+      "uuid": "cf57b850-83f4-4755-8081-b9dd4e07b70d@7d6ab",
+      "displayName": "",
+      "id": "7d6ab",
+      "name": "base_color_texture.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "cf57b850-83f4-4755-8081-b9dd4e07b70d@48b02"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "00590": {
+      "importer": "gltf-material",
+      "uuid": "cf57b850-83f4-4755-8081-b9dd4e07b70d@00590",
+      "displayName": "",
+      "id": "00590",
+      "name": "Map 1-3.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "46fa8": {
+      "importer": "gltf-scene",
+      "uuid": "cf57b850-83f4-4755-8081-b9dd4e07b70d@46fa8",
+      "displayName": "",
+      "id": "46fa8",
+      "name": "Ban order 3.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.12",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [
+      {
+        "name": "base_color_texture",
+        "uri": "cf57b850-83f4-4755-8081-b9dd4e07b70d@48b02"
+      }
+    ],
+    "legacyFbxImporter": false,
+    "redirect": "cf57b850-83f4-4755-8081-b9dd4e07b70d@46fa8",
+    "assetFinder": {
+      "meshes": [
+        "cf57b850-83f4-4755-8081-b9dd4e07b70d@1653e"
+      ],
+      "skeletons": [],
+      "textures": [
+        "cf57b850-83f4-4755-8081-b9dd4e07b70d@7d6ab"
+      ],
+      "materials": [
+        "cf57b850-83f4-4755-8081-b9dd4e07b70d@00590"
+      ],
+      "scenes": [
+        "cf57b850-83f4-4755-8081-b9dd4e07b70d@46fa8"
+      ]
+    },
+    "fbx": {
+      "smartMaterialEnabled": false
+    }
+  }
+}

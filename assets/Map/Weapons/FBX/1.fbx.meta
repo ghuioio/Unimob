@@ -1,0 +1,79 @@
+{
+  "ver": "2.3.0",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "debe4e45-2819-4ca6-b883-5f2f2a3b9951",
+  "files": [],
+  "subMetas": {
+    "0b568": {
+      "importer": "gltf-mesh",
+      "uuid": "debe4e45-2819-4ca6-b883-5f2f2a3b9951@0b568",
+      "displayName": "",
+      "id": "0b568",
+      "name": "Cylinder.001.mesh",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.1.0",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "85a98": {
+      "importer": "gltf-material",
+      "uuid": "debe4e45-2819-4ca6-b883-5f2f2a3b9951@85a98",
+      "displayName": "",
+      "id": "85a98",
+      "name": "Material_Map_propotype.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "35df0": {
+      "importer": "gltf-scene",
+      "uuid": "debe4e45-2819-4ca6-b883-5f2f2a3b9951@35df0",
+      "displayName": "",
+      "id": "35df0",
+      "name": "1.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.12",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "legacyFbxImporter": false,
+    "redirect": "debe4e45-2819-4ca6-b883-5f2f2a3b9951@35df0",
+    "assetFinder": {
+      "meshes": [
+        "debe4e45-2819-4ca6-b883-5f2f2a3b9951@0b568"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "debe4e45-2819-4ca6-b883-5f2f2a3b9951@85a98"
+      ],
+      "scenes": [
+        "debe4e45-2819-4ca6-b883-5f2f2a3b9951@35df0"
+      ]
+    },
+    "fbx": {
+      "smartMaterialEnabled": false
+    }
+  }
+}

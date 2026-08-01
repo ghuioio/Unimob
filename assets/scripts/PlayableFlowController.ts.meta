@@ -1,0 +1,13 @@
+{
+  "ver": "4.0.23",
+  "importer": "typescript",
+  "imported": true,
+  "uuid": "7c1d5ee0-0c37-4bd7-8e07-a1aa2972b995",
+  "files": [],
+  "subMetas": {},
+  "userData": {
+    "moduleId": "project:///assets/scripts/PlayableFlowController.js",
+    "importerSettings": 7,
+    "simulateGlobals": []
+  }
+}

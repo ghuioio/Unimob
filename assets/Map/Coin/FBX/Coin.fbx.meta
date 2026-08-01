@@ -1,0 +1,185 @@
+{
+  "ver": "2.3.0",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "8ded1958-c657-4dbe-9cd2-f33853305852",
+  "files": [
+    "__original-animation-0.cconb"
+  ],
+  "subMetas": {
+    "c244a": {
+      "importer": "gltf-mesh",
+      "uuid": "8ded1958-c657-4dbe-9cd2-f33853305852@c244a",
+      "displayName": "",
+      "id": "c244a",
+      "name": "Cylinder.mesh",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.1.0",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "3723e": {
+      "importer": "gltf-animation",
+      "uuid": "8ded1958-c657-4dbe-9cd2-f33853305852@3723e",
+      "displayName": "",
+      "id": "3723e",
+      "name": "Coin.animation",
+      "userData": {
+        "gltfIndex": 0,
+        "wrapMode": 2,
+        "sample": 30,
+        "span": {
+          "from": 0,
+          "to": 1
+        },
+        "events": []
+      },
+      "ver": "1.0.16",
+      "imported": true,
+      "files": [
+        ".cconb"
+      ],
+      "subMetas": {}
+    },
+    "438fe": {
+      "importer": "gltf-skeleton",
+      "uuid": "8ded1958-c657-4dbe-9cd2-f33853305852@438fe",
+      "displayName": "",
+      "id": "438fe",
+      "name": "UnnamedSkeleton.skeleton",
+      "userData": {
+        "gltfIndex": 0,
+        "jointsLength": 1
+      },
+      "ver": "1.0.1",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "48b02": {
+      "importer": "gltf-embeded-image",
+      "uuid": "8ded1958-c657-4dbe-9cd2-f33853305852@48b02",
+      "displayName": "",
+      "id": "48b02",
+      "name": "base_color_texture.image",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.3",
+      "imported": true,
+      "files": [
+        ".json",
+        ".png"
+      ],
+      "subMetas": {}
+    },
+    "7d6ab": {
+      "importer": "texture",
+      "uuid": "8ded1958-c657-4dbe-9cd2-f33853305852@7d6ab",
+      "displayName": "",
+      "id": "7d6ab",
+      "name": "base_color_texture.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "8ded1958-c657-4dbe-9cd2-f33853305852@48b02"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "6d270": {
+      "importer": "gltf-material",
+      "uuid": "8ded1958-c657-4dbe-9cd2-f33853305852@6d270",
+      "displayName": "",
+      "id": "6d270",
+      "name": "Texture_Palettes.002.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "4b8b9": {
+      "importer": "gltf-scene",
+      "uuid": "8ded1958-c657-4dbe-9cd2-f33853305852@4b8b9",
+      "displayName": "",
+      "id": "4b8b9",
+      "name": "Coin.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.12",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [
+      {
+        "name": "base_color_texture",
+        "uri": "8ded1958-c657-4dbe-9cd2-f33853305852@48b02"
+      }
+    ],
+    "legacyFbxImporter": false,
+    "animationImportSettings": [
+      {
+        "name": "Coin",
+        "duration": 1,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "Coin",
+            "from": 0,
+            "to": 1,
+            "wrapMode": 2
+          }
+        ]
+      }
+    ],
+    "redirect": "8ded1958-c657-4dbe-9cd2-f33853305852@4b8b9",
+    "assetFinder": {
+      "meshes": [
+        "8ded1958-c657-4dbe-9cd2-f33853305852@c244a"
+      ],
+      "skeletons": [
+        "8ded1958-c657-4dbe-9cd2-f33853305852@438fe"
+      ],
+      "textures": [
+        "8ded1958-c657-4dbe-9cd2-f33853305852@7d6ab"
+      ],
+      "materials": [
+        "8ded1958-c657-4dbe-9cd2-f33853305852@6d270"
+      ],
+      "scenes": [
+        "8ded1958-c657-4dbe-9cd2-f33853305852@4b8b9"
+      ]
+    },
+    "fbx": {
+      "smartMaterialEnabled": false
+    }
+  }
+}

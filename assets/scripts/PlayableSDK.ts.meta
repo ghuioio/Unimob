@@ -1,0 +1,13 @@
+{
+  "ver": "4.0.23",
+  "importer": "typescript",
+  "imported": true,
+  "uuid": "5baf4517-205e-4efe-ae8e-b55c572f23cf",
+  "files": [],
+  "subMetas": {},
+  "userData": {
+    "moduleId": "project:///assets/scripts/PlayableSDK.js",
+    "importerSettings": 7,
+    "simulateGlobals": []
+  }
+}

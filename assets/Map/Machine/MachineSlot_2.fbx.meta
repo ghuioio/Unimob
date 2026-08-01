@@ -1,0 +1,79 @@
+{
+  "ver": "2.3.0",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "dae91dee-007f-4c38-96d6-7ff168a75912",
+  "files": [],
+  "subMetas": {
+    "c44f0": {
+      "importer": "gltf-mesh",
+      "uuid": "dae91dee-007f-4c38-96d6-7ff168a75912@c44f0",
+      "displayName": "",
+      "id": "c44f0",
+      "name": "Cube.040.mesh",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.1.0",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "0e10c": {
+      "importer": "gltf-material",
+      "uuid": "dae91dee-007f-4c38-96d6-7ff168a75912@0e10c",
+      "displayName": "",
+      "id": "0e10c",
+      "name": "Material_Map 1-2_F.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "7694b": {
+      "importer": "gltf-scene",
+      "uuid": "dae91dee-007f-4c38-96d6-7ff168a75912@7694b",
+      "displayName": "",
+      "id": "7694b",
+      "name": "MachineSlot_2.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.12",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "legacyFbxImporter": false,
+    "redirect": "dae91dee-007f-4c38-96d6-7ff168a75912@7694b",
+    "assetFinder": {
+      "meshes": [
+        "dae91dee-007f-4c38-96d6-7ff168a75912@c44f0"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "dae91dee-007f-4c38-96d6-7ff168a75912@0e10c"
+      ],
+      "scenes": [
+        "dae91dee-007f-4c38-96d6-7ff168a75912@7694b"
+      ]
+    },
+    "fbx": {
+      "smartMaterialEnabled": false
+    }
+  }
+}
