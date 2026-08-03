@@ -1,11 +1,11 @@
 {
-  "ver": "1.0.24",
+  "ver": "1.0.22",
   "importer": "image",
   "imported": true,
   "uuid": "2c1a4148-7891-4833-bfac-f2f6f0a04671",
   "files": [
-    ".json",
-    ".png"
+    ".png",
+    ".json"
   ],
   "subMetas": {
     "6c48a": {
@@ -26,10 +26,8 @@
         "visible": true
       },
       "ver": "1.0.22",
-      "imported": true,
-      "files": [
-        ".json"
-      ],
+      "imported": false,
+      "files": [],
       "subMetas": {}
     }
   },

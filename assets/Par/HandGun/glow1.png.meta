@@ -1,16 +1,16 @@
 {
-  "ver": "1.0.24",
+  "ver": "1.0.22",
   "importer": "image",
   "imported": true,
-  "uuid": "cc5588b8-cbc3-4284-aa67-8b7f757a388a",
+  "uuid": "bf099076-6060-4033-b2a6-b33156ed35ed",
   "files": [
-    ".json",
-    ".png"
+    ".png",
+    ".json"
   ],
   "subMetas": {
     "6c48a": {
       "importer": "texture",
-      "uuid": "cc5588b8-cbc3-4284-aa67-8b7f757a388a@6c48a",
+      "uuid": "bf099076-6060-4033-b2a6-b33156ed35ed@6c48a",
       "displayName": "glow1",
       "id": "6c48a",
       "name": "texture",
@@ -22,10 +22,9 @@
         "mipfilter": "none",
         "anisotropy": 0,
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "cc5588b8-cbc3-4284-aa67-8b7f757a388a",
-        "visible": true
+        "imageUuidOrDatabaseUri": "bf099076-6060-4033-b2a6-b33156ed35ed"
       },
-      "ver": "1.0.22",
+      "ver": "1.0.21",
       "imported": true,
       "files": [
         ".json"
@@ -36,7 +35,6 @@
   "userData": {
     "hasAlpha": true,
     "type": "texture",
-    "redirect": "cc5588b8-cbc3-4284-aa67-8b7f757a388a@6c48a",
-    "fixAlphaTransparencyArtifacts": false
+    "redirect": "bf099076-6060-4033-b2a6-b33156ed35ed@6c48a"
   }
 }

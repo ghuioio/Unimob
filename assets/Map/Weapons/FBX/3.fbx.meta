@@ -1,13 +1,13 @@
 {
-  "ver": "2.3.0",
+  "ver": "2.1.10",
   "importer": "fbx",
   "imported": true,
-  "uuid": "6d38dd15-d6c1-4840-84c8-6f426f619eab",
+  "uuid": "e0241de1-ec7b-4647-a05d-cee7a564c395",
   "files": [],
   "subMetas": {
     "65559": {
       "importer": "gltf-mesh",
-      "uuid": "6d38dd15-d6c1-4840-84c8-6f426f619eab@65559",
+      "uuid": "e0241de1-ec7b-4647-a05d-cee7a564c395@65559",
       "displayName": "",
       "id": "65559",
       "name": "Cube.021.mesh",
@@ -24,7 +24,7 @@
     },
     "7d6ab": {
       "importer": "texture",
-      "uuid": "6d38dd15-d6c1-4840-84c8-6f426f619eab@7d6ab",
+      "uuid": "e0241de1-ec7b-4647-a05d-cee7a564c395@7d6ab",
       "displayName": "",
       "id": "7d6ab",
       "name": "base_color_texture.texture",
@@ -38,7 +38,7 @@
         "isUuid": false,
         "imageUuidOrDatabaseUri": "db://assets/Map/Weapons/FBX/Texture_Map 1-2.png"
       },
-      "ver": "1.0.22",
+      "ver": "1.0.21",
       "imported": true,
       "files": [
         ".json"
@@ -47,7 +47,7 @@
     },
     "3ca4b": {
       "importer": "gltf-material",
-      "uuid": "6d38dd15-d6c1-4840-84c8-6f426f619eab@3ca4b",
+      "uuid": "e0241de1-ec7b-4647-a05d-cee7a564c395@3ca4b",
       "displayName": "",
       "id": "3ca4b",
       "name": "Material.008.material",
@@ -63,7 +63,7 @@
     },
     "e1752": {
       "importer": "gltf-scene",
-      "uuid": "6d38dd15-d6c1-4840-84c8-6f426f619eab@e1752",
+      "uuid": "e0241de1-ec7b-4647-a05d-cee7a564c395@e1752",
       "displayName": "",
       "id": "e1752",
       "name": "3.prefab",
@@ -86,24 +86,21 @@
       }
     ],
     "legacyFbxImporter": false,
-    "redirect": "6d38dd15-d6c1-4840-84c8-6f426f619eab@e1752",
+    "redirect": "e0241de1-ec7b-4647-a05d-cee7a564c395@e1752",
     "assetFinder": {
       "meshes": [
-        "6d38dd15-d6c1-4840-84c8-6f426f619eab@65559"
+        "e0241de1-ec7b-4647-a05d-cee7a564c395@65559"
       ],
       "skeletons": [],
       "textures": [
-        "6d38dd15-d6c1-4840-84c8-6f426f619eab@7d6ab"
+        "e0241de1-ec7b-4647-a05d-cee7a564c395@7d6ab"
       ],
       "materials": [
-        "6d38dd15-d6c1-4840-84c8-6f426f619eab@3ca4b"
+        "e0241de1-ec7b-4647-a05d-cee7a564c395@3ca4b"
       ],
       "scenes": [
-        "6d38dd15-d6c1-4840-84c8-6f426f619eab@e1752"
+        "e0241de1-ec7b-4647-a05d-cee7a564c395@e1752"
       ]
-    },
-    "fbx": {
-      "smartMaterialEnabled": false
     }
   }
 }

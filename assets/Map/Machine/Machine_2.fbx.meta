@@ -1,13 +1,13 @@
 {
-  "ver": "2.3.0",
+  "ver": "2.1.10",
   "importer": "fbx",
   "imported": true,
-  "uuid": "d5c802cd-195f-4b6c-859b-aee6b53da123",
+  "uuid": "dc1c6620-361a-4619-8f70-2384e4ae4d3a",
   "files": [],
   "subMetas": {
     "70943": {
       "importer": "gltf-scene",
-      "uuid": "d5c802cd-195f-4b6c-859b-aee6b53da123@70943",
+      "uuid": "dc1c6620-361a-4619-8f70-2384e4ae4d3a@70943",
       "displayName": "",
       "id": "70943",
       "name": "Machine_2.prefab",
@@ -23,7 +23,7 @@
     },
     "4e629": {
       "importer": "gltf-mesh",
-      "uuid": "d5c802cd-195f-4b6c-859b-aee6b53da123@4e629",
+      "uuid": "dc1c6620-361a-4619-8f70-2384e4ae4d3a@4e629",
       "displayName": "",
       "id": "4e629",
       "name": "Cube.037.mesh",
@@ -40,7 +40,7 @@
     },
     "0e10c": {
       "importer": "gltf-material",
-      "uuid": "d5c802cd-195f-4b6c-859b-aee6b53da123@0e10c",
+      "uuid": "dc1c6620-361a-4619-8f70-2384e4ae4d3a@0e10c",
       "displayName": "",
       "id": "0e10c",
       "name": "Material_Map 1-2_F.material",
@@ -58,22 +58,19 @@
   "userData": {
     "imageMetas": [],
     "legacyFbxImporter": false,
-    "redirect": "d5c802cd-195f-4b6c-859b-aee6b53da123@70943",
+    "redirect": "dc1c6620-361a-4619-8f70-2384e4ae4d3a@70943",
     "assetFinder": {
       "meshes": [
-        "d5c802cd-195f-4b6c-859b-aee6b53da123@4e629"
+        "dc1c6620-361a-4619-8f70-2384e4ae4d3a@4e629"
       ],
       "skeletons": [],
       "textures": [],
       "materials": [
-        "d5c802cd-195f-4b6c-859b-aee6b53da123@0e10c"
+        "dc1c6620-361a-4619-8f70-2384e4ae4d3a@0e10c"
       ],
       "scenes": [
-        "d5c802cd-195f-4b6c-859b-aee6b53da123@70943"
+        "dc1c6620-361a-4619-8f70-2384e4ae4d3a@70943"
       ]
-    },
-    "fbx": {
-      "smartMaterialEnabled": false
     }
   }
 }

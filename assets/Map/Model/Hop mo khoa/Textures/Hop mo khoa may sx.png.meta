@@ -1,16 +1,16 @@
 {
-  "ver": "1.0.24",
+  "ver": "1.0.22",
   "importer": "image",
   "imported": true,
-  "uuid": "98dbed6c-033b-460f-b9de-1c3969e1d7c5",
+  "uuid": "f33006b2-6e7d-44d9-a307-39dceb7ad6cd",
   "files": [
-    ".json",
-    ".png"
+    ".png",
+    ".json"
   ],
   "subMetas": {
     "6c48a": {
       "importer": "texture",
-      "uuid": "98dbed6c-033b-460f-b9de-1c3969e1d7c5@6c48a",
+      "uuid": "f33006b2-6e7d-44d9-a307-39dceb7ad6cd@6c48a",
       "displayName": "Hop mo khoa may sx",
       "id": "6c48a",
       "name": "texture",
@@ -22,10 +22,9 @@
         "mipfilter": "none",
         "anisotropy": 0,
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "98dbed6c-033b-460f-b9de-1c3969e1d7c5",
-        "visible": true
+        "imageUuidOrDatabaseUri": "f33006b2-6e7d-44d9-a307-39dceb7ad6cd"
       },
-      "ver": "1.0.22",
+      "ver": "1.0.21",
       "imported": true,
       "files": [
         ".json"
@@ -36,7 +35,6 @@
   "userData": {
     "hasAlpha": false,
     "type": "texture",
-    "redirect": "98dbed6c-033b-460f-b9de-1c3969e1d7c5@6c48a",
-    "fixAlphaTransparencyArtifacts": false
+    "redirect": "f33006b2-6e7d-44d9-a307-39dceb7ad6cd@6c48a"
   }
 }

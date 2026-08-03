@@ -1,16 +1,16 @@
 {
-  "ver": "1.0.24",
+  "ver": "1.0.22",
   "importer": "image",
   "imported": true,
-  "uuid": "c65150c4-ac4a-4f12-b9d5-7cddbec359df",
+  "uuid": "293a679a-a5ab-4632-9a44-0d862f8e3944",
   "files": [
-    ".json",
-    ".png"
+    ".png",
+    ".json"
   ],
   "subMetas": {
     "6c48a": {
       "importer": "texture",
-      "uuid": "c65150c4-ac4a-4f12-b9d5-7cddbec359df@6c48a",
+      "uuid": "293a679a-a5ab-4632-9a44-0d862f8e3944@6c48a",
       "displayName": "Texture_Map 1-2",
       "id": "6c48a",
       "name": "texture",
@@ -22,10 +22,9 @@
         "mipfilter": "none",
         "anisotropy": 0,
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "c65150c4-ac4a-4f12-b9d5-7cddbec359df",
-        "visible": true
+        "imageUuidOrDatabaseUri": "293a679a-a5ab-4632-9a44-0d862f8e3944"
       },
-      "ver": "1.0.22",
+      "ver": "1.0.21",
       "imported": true,
       "files": [
         ".json"
@@ -36,7 +35,6 @@
   "userData": {
     "hasAlpha": true,
     "type": "texture",
-    "redirect": "c65150c4-ac4a-4f12-b9d5-7cddbec359df@6c48a",
-    "fixAlphaTransparencyArtifacts": false
+    "redirect": "293a679a-a5ab-4632-9a44-0d862f8e3944@6c48a"
   }
 }

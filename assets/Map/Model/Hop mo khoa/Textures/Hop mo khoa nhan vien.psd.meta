@@ -1,16 +1,16 @@
 {
-  "ver": "1.0.24",
+  "ver": "1.0.22",
   "importer": "image",
   "imported": true,
-  "uuid": "9e65822a-0d91-43ac-9d9d-ed3d58695ef9",
+  "uuid": "4c1c9b09-f8fd-4ca5-980a-08400a904d78",
   "files": [
-    ".json",
-    ".png"
+    ".png",
+    ".json"
   ],
   "subMetas": {
     "6c48a": {
       "importer": "texture",
-      "uuid": "9e65822a-0d91-43ac-9d9d-ed3d58695ef9@6c48a",
+      "uuid": "4c1c9b09-f8fd-4ca5-980a-08400a904d78@6c48a",
       "displayName": "Hop mo khoa nhan vien",
       "id": "6c48a",
       "name": "texture",
@@ -22,10 +22,9 @@
         "mipfilter": "none",
         "anisotropy": 0,
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "9e65822a-0d91-43ac-9d9d-ed3d58695ef9",
-        "visible": true
+        "imageUuidOrDatabaseUri": "4c1c9b09-f8fd-4ca5-980a-08400a904d78"
       },
-      "ver": "1.0.22",
+      "ver": "1.0.21",
       "imported": true,
       "files": [
         ".json"
@@ -36,7 +35,6 @@
   "userData": {
     "hasAlpha": true,
     "type": "texture",
-    "redirect": "9e65822a-0d91-43ac-9d9d-ed3d58695ef9@6c48a",
-    "fixAlphaTransparencyArtifacts": false
+    "redirect": "4c1c9b09-f8fd-4ca5-980a-08400a904d78@6c48a"
   }
 }

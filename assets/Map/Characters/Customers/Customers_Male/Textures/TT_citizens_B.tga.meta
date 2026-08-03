@@ -1,16 +1,16 @@
 {
-  "ver": "1.0.24",
+  "ver": "1.0.22",
   "importer": "image",
   "imported": true,
-  "uuid": "5a8c0bd9-e906-4877-aa3a-23558500c2a1",
+  "uuid": "f8488ae5-220e-42eb-bb06-a317c30d7e07",
   "files": [
-    ".json",
-    ".png"
+    ".png",
+    ".json"
   ],
   "subMetas": {
     "6c48a": {
       "importer": "texture",
-      "uuid": "5a8c0bd9-e906-4877-aa3a-23558500c2a1@6c48a",
+      "uuid": "f8488ae5-220e-42eb-bb06-a317c30d7e07@6c48a",
       "displayName": "TT_citizens_B",
       "id": "6c48a",
       "name": "texture",
@@ -22,10 +22,9 @@
         "mipfilter": "none",
         "anisotropy": 0,
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "5a8c0bd9-e906-4877-aa3a-23558500c2a1",
-        "visible": true
+        "imageUuidOrDatabaseUri": "f8488ae5-220e-42eb-bb06-a317c30d7e07"
       },
-      "ver": "1.0.22",
+      "ver": "1.0.21",
       "imported": true,
       "files": [
         ".json"
@@ -36,7 +35,6 @@
   "userData": {
     "hasAlpha": true,
     "type": "texture",
-    "redirect": "5a8c0bd9-e906-4877-aa3a-23558500c2a1@6c48a",
-    "fixAlphaTransparencyArtifacts": false
+    "redirect": "f8488ae5-220e-42eb-bb06-a317c30d7e07@6c48a"
   }
 }

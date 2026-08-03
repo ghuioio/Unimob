@@ -1,15 +1,15 @@
 {
-  "ver": "2.3.0",
+  "ver": "2.1.10",
   "importer": "fbx",
   "imported": true,
-  "uuid": "8ded1958-c657-4dbe-9cd2-f33853305852",
+  "uuid": "f061de4d-156a-4d66-b2cc-cc04f38785ee",
   "files": [
     "__original-animation-0.cconb"
   ],
   "subMetas": {
     "c244a": {
       "importer": "gltf-mesh",
-      "uuid": "8ded1958-c657-4dbe-9cd2-f33853305852@c244a",
+      "uuid": "f061de4d-156a-4d66-b2cc-cc04f38785ee@c244a",
       "displayName": "",
       "id": "c244a",
       "name": "Cylinder.mesh",
@@ -26,7 +26,7 @@
     },
     "3723e": {
       "importer": "gltf-animation",
-      "uuid": "8ded1958-c657-4dbe-9cd2-f33853305852@3723e",
+      "uuid": "f061de4d-156a-4d66-b2cc-cc04f38785ee@3723e",
       "displayName": "",
       "id": "3723e",
       "name": "Coin.animation",
@@ -49,7 +49,7 @@
     },
     "438fe": {
       "importer": "gltf-skeleton",
-      "uuid": "8ded1958-c657-4dbe-9cd2-f33853305852@438fe",
+      "uuid": "f061de4d-156a-4d66-b2cc-cc04f38785ee@438fe",
       "displayName": "",
       "id": "438fe",
       "name": "UnnamedSkeleton.skeleton",
@@ -66,7 +66,7 @@
     },
     "48b02": {
       "importer": "gltf-embeded-image",
-      "uuid": "8ded1958-c657-4dbe-9cd2-f33853305852@48b02",
+      "uuid": "f061de4d-156a-4d66-b2cc-cc04f38785ee@48b02",
       "displayName": "",
       "id": "48b02",
       "name": "base_color_texture.image",
@@ -76,14 +76,14 @@
       "ver": "1.0.3",
       "imported": true,
       "files": [
-        ".json",
-        ".png"
+        ".png",
+        ".json"
       ],
       "subMetas": {}
     },
     "7d6ab": {
       "importer": "texture",
-      "uuid": "8ded1958-c657-4dbe-9cd2-f33853305852@7d6ab",
+      "uuid": "f061de4d-156a-4d66-b2cc-cc04f38785ee@7d6ab",
       "displayName": "",
       "id": "7d6ab",
       "name": "base_color_texture.texture",
@@ -95,9 +95,9 @@
         "mipfilter": "none",
         "anisotropy": 0,
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "8ded1958-c657-4dbe-9cd2-f33853305852@48b02"
+        "imageUuidOrDatabaseUri": "f061de4d-156a-4d66-b2cc-cc04f38785ee@48b02"
       },
-      "ver": "1.0.22",
+      "ver": "1.0.21",
       "imported": true,
       "files": [
         ".json"
@@ -106,7 +106,7 @@
     },
     "6d270": {
       "importer": "gltf-material",
-      "uuid": "8ded1958-c657-4dbe-9cd2-f33853305852@6d270",
+      "uuid": "f061de4d-156a-4d66-b2cc-cc04f38785ee@6d270",
       "displayName": "",
       "id": "6d270",
       "name": "Texture_Palettes.002.material",
@@ -122,7 +122,7 @@
     },
     "4b8b9": {
       "importer": "gltf-scene",
-      "uuid": "8ded1958-c657-4dbe-9cd2-f33853305852@4b8b9",
+      "uuid": "f061de4d-156a-4d66-b2cc-cc04f38785ee@4b8b9",
       "displayName": "",
       "id": "4b8b9",
       "name": "Coin.prefab",
@@ -141,7 +141,7 @@
     "imageMetas": [
       {
         "name": "base_color_texture",
-        "uri": "8ded1958-c657-4dbe-9cd2-f33853305852@48b02"
+        "uri": "f061de4d-156a-4d66-b2cc-cc04f38785ee@48b02"
       }
     ],
     "legacyFbxImporter": false,
@@ -160,26 +160,23 @@
         ]
       }
     ],
-    "redirect": "8ded1958-c657-4dbe-9cd2-f33853305852@4b8b9",
+    "redirect": "f061de4d-156a-4d66-b2cc-cc04f38785ee@4b8b9",
     "assetFinder": {
       "meshes": [
-        "8ded1958-c657-4dbe-9cd2-f33853305852@c244a"
+        "f061de4d-156a-4d66-b2cc-cc04f38785ee@c244a"
       ],
       "skeletons": [
-        "8ded1958-c657-4dbe-9cd2-f33853305852@438fe"
+        "f061de4d-156a-4d66-b2cc-cc04f38785ee@438fe"
       ],
       "textures": [
-        "8ded1958-c657-4dbe-9cd2-f33853305852@7d6ab"
+        "f061de4d-156a-4d66-b2cc-cc04f38785ee@7d6ab"
       ],
       "materials": [
-        "8ded1958-c657-4dbe-9cd2-f33853305852@6d270"
+        "f061de4d-156a-4d66-b2cc-cc04f38785ee@6d270"
       ],
       "scenes": [
-        "8ded1958-c657-4dbe-9cd2-f33853305852@4b8b9"
+        "f061de4d-156a-4d66-b2cc-cc04f38785ee@4b8b9"
       ]
-    },
-    "fbx": {
-      "smartMaterialEnabled": false
     }
   }
 }

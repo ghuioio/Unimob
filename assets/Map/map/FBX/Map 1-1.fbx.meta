@@ -1,13 +1,13 @@
 {
-  "ver": "2.3.0",
+  "ver": "2.1.10",
   "importer": "fbx",
   "imported": true,
-  "uuid": "62ce834c-2676-49ff-afb5-455403847a3d",
+  "uuid": "3776f843-0a03-4300-b55e-c564af9b312b",
   "files": [],
   "subMetas": {
     "393df": {
       "importer": "gltf-mesh",
-      "uuid": "62ce834c-2676-49ff-afb5-455403847a3d@393df",
+      "uuid": "3776f843-0a03-4300-b55e-c564af9b312b@393df",
       "displayName": "",
       "id": "393df",
       "name": "Map 1-1_Material0.mesh",
@@ -24,7 +24,7 @@
     },
     "48b02": {
       "importer": "gltf-embeded-image",
-      "uuid": "62ce834c-2676-49ff-afb5-455403847a3d@48b02",
+      "uuid": "3776f843-0a03-4300-b55e-c564af9b312b@48b02",
       "displayName": "",
       "id": "48b02",
       "name": "base_color_texture.image",
@@ -34,14 +34,14 @@
       "ver": "1.0.3",
       "imported": true,
       "files": [
-        ".json",
-        ".png"
+        ".png",
+        ".json"
       ],
       "subMetas": {}
     },
     "7d6ab": {
       "importer": "texture",
-      "uuid": "62ce834c-2676-49ff-afb5-455403847a3d@7d6ab",
+      "uuid": "3776f843-0a03-4300-b55e-c564af9b312b@7d6ab",
       "displayName": "",
       "id": "7d6ab",
       "name": "base_color_texture.texture",
@@ -53,9 +53,9 @@
         "mipfilter": "none",
         "anisotropy": 0,
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "62ce834c-2676-49ff-afb5-455403847a3d@48b02"
+        "imageUuidOrDatabaseUri": "3776f843-0a03-4300-b55e-c564af9b312b@48b02"
       },
-      "ver": "1.0.22",
+      "ver": "1.0.21",
       "imported": true,
       "files": [
         ".json"
@@ -64,7 +64,7 @@
     },
     "0e10c": {
       "importer": "gltf-material",
-      "uuid": "62ce834c-2676-49ff-afb5-455403847a3d@0e10c",
+      "uuid": "3776f843-0a03-4300-b55e-c564af9b312b@0e10c",
       "displayName": "",
       "id": "0e10c",
       "name": "Material_Map 1-2_F.material",
@@ -80,7 +80,7 @@
     },
     "0179a": {
       "importer": "gltf-material",
-      "uuid": "62ce834c-2676-49ff-afb5-455403847a3d@0179a",
+      "uuid": "3776f843-0a03-4300-b55e-c564af9b312b@0179a",
       "displayName": "",
       "id": "0179a",
       "name": "May bay.material",
@@ -96,7 +96,7 @@
     },
     "712e3": {
       "importer": "gltf-scene",
-      "uuid": "62ce834c-2676-49ff-afb5-455403847a3d@712e3",
+      "uuid": "3776f843-0a03-4300-b55e-c564af9b312b@712e3",
       "displayName": "",
       "id": "712e3",
       "name": "Map 1-1.prefab",
@@ -115,29 +115,26 @@
     "imageMetas": [
       {
         "name": "base_color_texture",
-        "uri": "62ce834c-2676-49ff-afb5-455403847a3d@48b02"
+        "uri": "3776f843-0a03-4300-b55e-c564af9b312b@48b02"
       }
     ],
     "legacyFbxImporter": false,
-    "redirect": "62ce834c-2676-49ff-afb5-455403847a3d@712e3",
+    "redirect": "3776f843-0a03-4300-b55e-c564af9b312b@712e3",
     "assetFinder": {
       "meshes": [
-        "62ce834c-2676-49ff-afb5-455403847a3d@393df"
+        "3776f843-0a03-4300-b55e-c564af9b312b@393df"
       ],
       "skeletons": [],
       "textures": [
-        "62ce834c-2676-49ff-afb5-455403847a3d@7d6ab"
+        "3776f843-0a03-4300-b55e-c564af9b312b@7d6ab"
       ],
       "materials": [
-        "62ce834c-2676-49ff-afb5-455403847a3d@0e10c",
-        "62ce834c-2676-49ff-afb5-455403847a3d@0179a"
+        "3776f843-0a03-4300-b55e-c564af9b312b@0e10c",
+        "3776f843-0a03-4300-b55e-c564af9b312b@0179a"
       ],
       "scenes": [
-        "62ce834c-2676-49ff-afb5-455403847a3d@712e3"
+        "3776f843-0a03-4300-b55e-c564af9b312b@712e3"
       ]
-    },
-    "fbx": {
-      "smartMaterialEnabled": false
     }
   }
 }

@@ -1,27 +1,27 @@
 {
-  "ver": "2.3.0",
+  "ver": "2.1.10",
   "importer": "fbx",
   "imported": true,
-  "uuid": "a6e87e4f-04b1-47f9-8dcc-3a8de3ba7667",
+  "uuid": "5cc5c9ac-d9df-42c6-a21f-196d457ba868",
   "files": [
     "__original-animation-0.cconb",
-    "__original-animation-1.cconb",
-    "__original-animation-10.cconb",
-    "__original-animation-11.cconb",
-    "__original-animation-12.cconb",
     "__original-animation-2.cconb",
+    "__original-animation-1.cconb",
     "__original-animation-3.cconb",
     "__original-animation-4.cconb",
     "__original-animation-5.cconb",
     "__original-animation-6.cconb",
-    "__original-animation-7.cconb",
     "__original-animation-8.cconb",
-    "__original-animation-9.cconb"
+    "__original-animation-7.cconb",
+    "__original-animation-9.cconb",
+    "__original-animation-10.cconb",
+    "__original-animation-11.cconb",
+    "__original-animation-12.cconb"
   ],
   "subMetas": {
     "14285": {
       "importer": "gltf-animation",
-      "uuid": "a6e87e4f-04b1-47f9-8dcc-3a8de3ba7667@14285",
+      "uuid": "5cc5c9ac-d9df-42c6-a21f-196d457ba868@14285",
       "displayName": "",
       "id": "14285",
       "name": "Boss 1_Jump back.animation",
@@ -44,7 +44,7 @@
     },
     "75711": {
       "importer": "gltf-animation",
-      "uuid": "a6e87e4f-04b1-47f9-8dcc-3a8de3ba7667@75711",
+      "uuid": "5cc5c9ac-d9df-42c6-a21f-196d457ba868@75711",
       "displayName": "",
       "id": "75711",
       "name": "Boss 1_Spawn.animation",
@@ -67,7 +67,7 @@
     },
     "79134": {
       "importer": "gltf-animation",
-      "uuid": "a6e87e4f-04b1-47f9-8dcc-3a8de3ba7667@79134",
+      "uuid": "5cc5c9ac-d9df-42c6-a21f-196d457ba868@79134",
       "displayName": "",
       "id": "79134",
       "name": "Boss 1_Combo.animation",
@@ -90,7 +90,7 @@
     },
     "e4017": {
       "importer": "gltf-mesh",
-      "uuid": "a6e87e4f-04b1-47f9-8dcc-3a8de3ba7667@e4017",
+      "uuid": "5cc5c9ac-d9df-42c6-a21f-196d457ba868@e4017",
       "displayName": "",
       "id": "e4017",
       "name": "Cube.046.mesh",
@@ -107,7 +107,7 @@
     },
     "6ec4f": {
       "importer": "gltf-animation",
-      "uuid": "a6e87e4f-04b1-47f9-8dcc-3a8de3ba7667@6ec4f",
+      "uuid": "5cc5c9ac-d9df-42c6-a21f-196d457ba868@6ec4f",
       "displayName": "",
       "id": "6ec4f",
       "name": "A pose.animation",
@@ -130,7 +130,7 @@
     },
     "0f626": {
       "importer": "gltf-animation",
-      "uuid": "a6e87e4f-04b1-47f9-8dcc-3a8de3ba7667@0f626",
+      "uuid": "5cc5c9ac-d9df-42c6-a21f-196d457ba868@0f626",
       "displayName": "",
       "id": "0f626",
       "name": "Boss 1_Attack 1.animation",
@@ -153,7 +153,7 @@
     },
     "62e1f": {
       "importer": "gltf-animation",
-      "uuid": "a6e87e4f-04b1-47f9-8dcc-3a8de3ba7667@62e1f",
+      "uuid": "5cc5c9ac-d9df-42c6-a21f-196d457ba868@62e1f",
       "displayName": "",
       "id": "62e1f",
       "name": "Boss 1_Attack 2.animation",
@@ -176,7 +176,7 @@
     },
     "d6e2a": {
       "importer": "gltf-animation",
-      "uuid": "a6e87e4f-04b1-47f9-8dcc-3a8de3ba7667@d6e2a",
+      "uuid": "5cc5c9ac-d9df-42c6-a21f-196d457ba868@d6e2a",
       "displayName": "",
       "id": "d6e2a",
       "name": "Boss 1_Attack 3.animation",
@@ -199,7 +199,7 @@
     },
     "984db": {
       "importer": "gltf-animation",
-      "uuid": "a6e87e4f-04b1-47f9-8dcc-3a8de3ba7667@984db",
+      "uuid": "5cc5c9ac-d9df-42c6-a21f-196d457ba868@984db",
       "displayName": "",
       "id": "984db",
       "name": "Boss 1_Attack 4.animation",
@@ -222,7 +222,7 @@
     },
     "5cac4": {
       "importer": "gltf-animation",
-      "uuid": "a6e87e4f-04b1-47f9-8dcc-3a8de3ba7667@5cac4",
+      "uuid": "5cc5c9ac-d9df-42c6-a21f-196d457ba868@5cac4",
       "displayName": "",
       "id": "5cac4",
       "name": "Boss 1_Bi tan cong.animation",
@@ -245,7 +245,7 @@
     },
     "c1408": {
       "importer": "gltf-animation",
-      "uuid": "a6e87e4f-04b1-47f9-8dcc-3a8de3ba7667@c1408",
+      "uuid": "5cc5c9ac-d9df-42c6-a21f-196d457ba868@c1408",
       "displayName": "",
       "id": "c1408",
       "name": "Boss 1_Die.animation",
@@ -268,7 +268,7 @@
     },
     "03823": {
       "importer": "gltf-animation",
-      "uuid": "a6e87e4f-04b1-47f9-8dcc-3a8de3ba7667@03823",
+      "uuid": "5cc5c9ac-d9df-42c6-a21f-196d457ba868@03823",
       "displayName": "",
       "id": "03823",
       "name": "Boss 1_Idle.animation",
@@ -291,7 +291,7 @@
     },
     "51dde": {
       "importer": "gltf-animation",
-      "uuid": "a6e87e4f-04b1-47f9-8dcc-3a8de3ba7667@51dde",
+      "uuid": "5cc5c9ac-d9df-42c6-a21f-196d457ba868@51dde",
       "displayName": "",
       "id": "51dde",
       "name": "Boss 1_Jump forward.animation",
@@ -314,7 +314,7 @@
     },
     "3e0e8": {
       "importer": "gltf-animation",
-      "uuid": "a6e87e4f-04b1-47f9-8dcc-3a8de3ba7667@3e0e8",
+      "uuid": "5cc5c9ac-d9df-42c6-a21f-196d457ba868@3e0e8",
       "displayName": "",
       "id": "3e0e8",
       "name": "Boss 1_Stun.animation",
@@ -337,7 +337,7 @@
     },
     "438fe": {
       "importer": "gltf-skeleton",
-      "uuid": "a6e87e4f-04b1-47f9-8dcc-3a8de3ba7667@438fe",
+      "uuid": "5cc5c9ac-d9df-42c6-a21f-196d457ba868@438fe",
       "displayName": "",
       "id": "438fe",
       "name": "UnnamedSkeleton.skeleton",
@@ -354,7 +354,7 @@
     },
     "48b02": {
       "importer": "gltf-embeded-image",
-      "uuid": "a6e87e4f-04b1-47f9-8dcc-3a8de3ba7667@48b02",
+      "uuid": "5cc5c9ac-d9df-42c6-a21f-196d457ba868@48b02",
       "displayName": "",
       "id": "48b02",
       "name": "base_color_texture.image",
@@ -364,14 +364,14 @@
       "ver": "1.0.3",
       "imported": true,
       "files": [
-        ".json",
-        ".png"
+        ".png",
+        ".json"
       ],
       "subMetas": {}
     },
     "7d6ab": {
       "importer": "texture",
-      "uuid": "a6e87e4f-04b1-47f9-8dcc-3a8de3ba7667@7d6ab",
+      "uuid": "5cc5c9ac-d9df-42c6-a21f-196d457ba868@7d6ab",
       "displayName": "",
       "id": "7d6ab",
       "name": "base_color_texture.texture",
@@ -383,9 +383,9 @@
         "mipfilter": "none",
         "anisotropy": 0,
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "a6e87e4f-04b1-47f9-8dcc-3a8de3ba7667@48b02"
+        "imageUuidOrDatabaseUri": "5cc5c9ac-d9df-42c6-a21f-196d457ba868@48b02"
       },
-      "ver": "1.0.22",
+      "ver": "1.0.21",
       "imported": true,
       "files": [
         ".json"
@@ -394,7 +394,7 @@
     },
     "20e7c": {
       "importer": "gltf-material",
-      "uuid": "a6e87e4f-04b1-47f9-8dcc-3a8de3ba7667@20e7c",
+      "uuid": "5cc5c9ac-d9df-42c6-a21f-196d457ba868@20e7c",
       "displayName": "",
       "id": "20e7c",
       "name": "Boss 2.material",
@@ -410,7 +410,7 @@
     },
     "5a311": {
       "importer": "gltf-scene",
-      "uuid": "a6e87e4f-04b1-47f9-8dcc-3a8de3ba7667@5a311",
+      "uuid": "5cc5c9ac-d9df-42c6-a21f-196d457ba868@5a311",
       "displayName": "",
       "id": "5a311",
       "name": "Monster 1.prefab",
@@ -429,7 +429,7 @@
     "imageMetas": [
       {
         "name": "base_color_texture",
-        "uri": "a6e87e4f-04b1-47f9-8dcc-3a8de3ba7667@48b02"
+        "uri": "5cc5c9ac-d9df-42c6-a21f-196d457ba868@48b02"
       }
     ],
     "legacyFbxImporter": false,
@@ -604,26 +604,23 @@
         ]
       }
     ],
-    "redirect": "a6e87e4f-04b1-47f9-8dcc-3a8de3ba7667@5a311",
+    "redirect": "5cc5c9ac-d9df-42c6-a21f-196d457ba868@5a311",
     "assetFinder": {
       "meshes": [
-        "a6e87e4f-04b1-47f9-8dcc-3a8de3ba7667@e4017"
+        "5cc5c9ac-d9df-42c6-a21f-196d457ba868@e4017"
       ],
       "skeletons": [
-        "a6e87e4f-04b1-47f9-8dcc-3a8de3ba7667@438fe"
+        "5cc5c9ac-d9df-42c6-a21f-196d457ba868@438fe"
       ],
       "textures": [
-        "a6e87e4f-04b1-47f9-8dcc-3a8de3ba7667@7d6ab"
+        "5cc5c9ac-d9df-42c6-a21f-196d457ba868@7d6ab"
       ],
       "materials": [
-        "a6e87e4f-04b1-47f9-8dcc-3a8de3ba7667@20e7c"
+        "5cc5c9ac-d9df-42c6-a21f-196d457ba868@20e7c"
       ],
       "scenes": [
-        "a6e87e4f-04b1-47f9-8dcc-3a8de3ba7667@5a311"
+        "5cc5c9ac-d9df-42c6-a21f-196d457ba868@5a311"
       ]
-    },
-    "fbx": {
-      "smartMaterialEnabled": false
     }
   }
 }
