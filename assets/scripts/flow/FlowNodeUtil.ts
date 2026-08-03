@@ -1,0 +1,40 @@
+import { Node, SkeletalAnimation, tween, Vec3 } from 'cc';
+
+export function findDeepChild(root: Node | null, name: string): Node | null {
+    if (!root) return null;
+    if (root.name === name) return root;
+    for (const child of root.children) {
+        const match = findDeepChild(child, name);
+        if (match) return match;
+    }
+    return null;
+}
+
+export function playAnimation(root: Node | null, clipName: string): void {
+    if (!root || !clipName) return;
+    root.getComponent(SkeletalAnimation)?.play(clipName);
+}
+
+export function moveToWorld(node: Node, destination: Vec3, duration: number): Promise<void> {
+    const localTarget = new Vec3();
+    const parent = node.parent as (Node & { inverseTransformPoint?: (out: Vec3, point: Vec3) => Vec3 }) | null;
+    // cc.Scene is Node-like but does not expose inverseTransformPoint in the
+    // 3.4.2 web runtime. A scene root has an identity transform, so world and
+    // local coordinates are the same in that case.
+    if (parent && typeof parent.inverseTransformPoint === 'function') {
+        parent.inverseTransformPoint(localTarget, destination);
+    } else {
+        localTarget.set(destination);
+    }
+
+    return new Promise<void>((resolve) => {
+        tween(node)
+            .to(duration, { position: localTarget }, { easing: 'sineInOut' })
+            .call(resolve)
+            .start();
+    });
+}
+
+export function waitSeconds(owner: { scheduleOnce: (callback: () => void, delay: number) => void }, seconds: number): Promise<void> {
+    return new Promise<void>((resolve) => owner.scheduleOnce(resolve, seconds));
+}
