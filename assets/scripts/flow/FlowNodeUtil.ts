@@ -15,7 +15,19 @@ export function playAnimation(root: Node | null, clipName: string): void {
     root.getComponent(SkeletalAnimation)?.play(clipName);
 }
 
-export function moveToWorld(node: Node, destination: Vec3, duration: number): Promise<void> {
+export function faceToward2D(node: Node, fromWorldPos: Vec3, toWorldPos: Vec3): void {
+    const dx = toWorldPos.x - fromWorldPos.x;
+    const dy = toWorldPos.y - fromWorldPos.y;
+    if (Math.abs(dx) < 0.1 && Math.abs(dy) < 0.1) return;
+    const angleRad = Math.atan2(dy, dx);
+    const rz = (angleRad - Math.PI / 2) * (180 / Math.PI);
+    node.setRotationFromEuler(0, 0, rz);
+}
+
+export function moveToWorld(node: Node, destination: Vec3, duration: number, faceDestination = true): Promise<void> {
+    if (faceDestination) {
+        faceToward2D(node, node.worldPosition, destination);
+    }
     const localTarget = new Vec3();
     const parent = node.parent as (Node & { inverseTransformPoint?: (out: Vec3, point: Vec3) => Vec3 }) | null;
     // cc.Scene is Node-like but does not expose inverseTransformPoint in the
@@ -38,3 +50,4 @@ export function moveToWorld(node: Node, destination: Vec3, duration: number): Pr
 export function waitSeconds(owner: { scheduleOnce: (callback: () => void, delay: number) => void }, seconds: number): Promise<void> {
     return new Promise<void>((resolve) => owner.scheduleOnce(resolve, seconds));
 }
+

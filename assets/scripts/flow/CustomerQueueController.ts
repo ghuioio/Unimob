@@ -24,54 +24,53 @@ export interface QueueDependencies {
     onOrderComplete: (totalOrders: number) => void;
 }
 
-/** Spawns at most six FBX customers and feeds them one-by-one to the single Staff. */
+/** Spawns customers sequentially from SpawnCustomerPos into OrderPos slots 0→1→2→3 (max 4), one every spawnInterval seconds. */
 @ccclass('CustomerQueueController')
 export class CustomerQueueController extends Component {
-    @property({ tooltip: 'Maximum customers waiting or being served.' })
-    maxCustomers = 6;
-
     @property({ tooltip: 'Seconds between customer spawn attempts.' })
-    spawnInterval = 0.62;
+    spawnInterval = 3.0;
 
     @property({ tooltip: 'Seconds to receive the customer order.' })
     orderDuration = 0.58;
 
-    @property({ tooltip: 'Horizontal position of the first queue slot.' })
-    firstQueueX = -210;
+    @property({ type: Node, tooltip: 'World node that customers spawn from (SpawnCustomerPos).' })
+    spawnCustomerPos: Node | null = null;
 
-    @property({ tooltip: 'Distance between the six queue slots.' })
-    queueSpacing = 84;
-
-    @property({ tooltip: 'Queue row vertical position relative to World.' })
-    queueY = -91;
-
-    @property({ tooltip: 'Service row vertical position relative to World.' })
-    serviceY = -48;
-
-    @property({ tooltip: 'Customer spawn position relative to World.' })
-    spawnOffset = v3(0, -390, 0);
+    @property({ type: [Node], tooltip: 'OrderPos slots (Order0..Order3) customers walk to (max 4).' })
+    orderPositions: Node[] = [];
 
     private deps: QueueDependencies | null = null;
     private template: Node | null = null;
-    private slots: Array<CustomerUnit | null> = [null, null, null, null, null, null];
+    private slots: Array<CustomerUnit | null> = [null, null, null, null];
     private running = false;
     private staffBusy = false;
     private servedOrders = 0;
+    /** Round-robin index: which OrderPos slot to fill next (0→1→2→3→0…). */
+    private nextSpawnSlot = 0;
 
     initialize(template: Node | null, dependencies: QueueDependencies): void {
         this.template = template;
         this.deps = dependencies;
         if (this.template) this.template.active = false;
-        this.schedule(this.spawnCustomer, this.spawnInterval);
+
+        // Clamp to orderPositions count (max 4); fall back to 4 if not yet wired.
+        const count = Math.min(4, this.orderPositions.length > 0 ? this.orderPositions.length : 4);
+        this.slots = new Array(count).fill(null);
+
+        // Only tryServeNext runs from the start; spawnCustomer is started by setRunning.
         this.schedule(this.tryServeNext, 0.12);
     }
 
     setRunning(value: boolean): void {
         this.running = value;
         if (value) {
-            this.spawnCustomer();
-            this.scheduleOnce(() => this.spawnCustomer(), 0.2);
-            this.scheduleOnce(() => this.spawnCustomer(), 0.4);
+            // Start from slot 0 every time the queue is enabled.
+            this.nextSpawnSlot = 0;
+            this.unschedule(this.spawnCustomer);
+            this.spawnCustomer();                                   // fill slot 0 immediately
+            this.schedule(this.spawnCustomer, this.spawnInterval);  // then slot 1, 2, 3, 0 … every 3 s
+        } else {
+            this.unschedule(this.spawnCustomer);
         }
     }
 
@@ -81,35 +80,43 @@ export class CustomerQueueController extends Component {
 
     private spawnCustomer = (): void => {
         if (!this.running || !this.template || !this.template.parent || !this.deps) return;
-        const limit = Math.min(6, Math.max(1, Math.floor(this.maxCustomers)));
-        const slot = this.slots.slice(0, limit).findIndex((unit) => unit === null);
-        if (slot < 0) return;
+
+        // Round-robin: try the next slot in the cycle.
+        const slot = this.nextSpawnSlot;
+        if (this.slots[slot] !== null) return; // Slot still occupied — skip this tick, retry same slot next time.
+
+        // Advance the counter BEFORE spawning so the next tick targets the following slot.
+        this.nextSpawnSlot = (slot + 1) % this.slots.length;
+
+        // Spawn origin: SpawnCustomerPos scene node, or a world-space fallback.
+        const spawnPos = this.spawnCustomerPos
+            ? this.spawnCustomerPos.worldPosition.clone()
+            : v3(this.deps.worldCenter.x, this.deps.worldCenter.y - 390, this.deps.worldCenter.z);
 
         const model = instantiate(this.template) as Node;
         model.name = `Customer_Runtime_${Date.now()}_${slot}`;
         this.template.parent.addChild(model);
         model.active = true;
+
         const root = new Node(`${model.name}_MovementRoot`);
         this.template.parent.addChild(root);
-        root.setWorldPosition(v3(
-            this.deps.worldCenter.x + this.spawnOffset.x,
-            this.deps.worldCenter.y + this.spawnOffset.y,
-            this.deps.worldCenter.z + this.spawnOffset.z,
-        ));
+        root.setWorldPosition(spawnPos);
         model.setParent(root, false);
         model.setPosition(0, 0, 0);
 
         const civilian = findDeepChild(model, this.deps.squad.civilianBodyName);
-        const soldier = findDeepChild(model, this.deps.squad.soldierBodyName);
+        const soldier  = findDeepChild(model, this.deps.squad.soldierBodyName);
         if (civilian) civilian.active = true;
-        if (soldier) soldier.active = false;
+        if (soldier)  soldier.active  = false;
 
         const unit: CustomerUnit = { root, model, slot, ready: false, inService: false };
         this.slots[slot] = unit;
+
         playAnimation(model, 'Move');
-        void moveToWorld(root, this.queuePosition(slot), 0.72).then(() => {
+        void moveToWorld(root, this.slotPosition(slot), 0.72, true).then(() => {
             if (!root.isValid) return;
             unit.ready = true;
+            root.setRotationFromEuler(0, 0, 180); // Turn South facing staff/order counter
             playAnimation(model, 'Idle');
         });
     };
@@ -130,15 +137,15 @@ export class CustomerQueueController extends Component {
             return;
         }
 
-        playAnimation(unit.model, 'Move');
-        await moveToWorld(unit.root, this.servicePosition(unit.slot), 0.32);
+        // Customer is already at their OrderPos slot — show order progress in place.
         playAnimation(unit.model, 'Idle');
         await deps.ui.playOrderProgress(unit.slot, this.orderDuration);
 
         const useGun2 = deps.rack.isUnlocked(2) && this.servedOrders % 2 === 1;
         const type = useGun2 ? WeaponType.Gun2 : WeaponType.Gun1;
         let completed = false;
-        const weapon = await deps.staff.serve(unit.root, type, deps.rack, deps.ui, async (deliveredWeapon) => {
+
+        const weapon = await deps.staff.serve(unit.root, unit.slot, type, deps.rack, deps.ui, async (deliveredWeapon) => {
             if (!unit.root.isValid) return;
             this.slots[unit.slot] = null;
             this.servedOrders++;
@@ -146,22 +153,22 @@ export class CustomerQueueController extends Component {
             deps.onOrderComplete(this.servedOrders);
             completed = true;
         });
+
         if (!weapon || !completed) {
             unit.inService = false;
             this.staffBusy = false;
             return;
         }
         this.staffBusy = false;
-        this.spawnCustomer();
+        // The scheduled spawnCustomer() already drives re-spawning every 3 s.
     }
 
-    private queuePosition(slot: number) {
+    /** World position for the given OrderPos slot. Falls back to numeric offsets if nodes not wired. */
+    private slotPosition(slot: number) {
+        if (this.orderPositions[slot]) {
+            return this.orderPositions[slot].worldPosition.clone();
+        }
         const center = this.deps!.worldCenter;
-        return v3(center.x + this.firstQueueX + slot * this.queueSpacing, center.y + this.queueY, center.z);
-    }
-
-    private servicePosition(slot: number) {
-        const center = this.deps!.worldCenter;
-        return v3(center.x + this.firstQueueX + slot * this.queueSpacing, center.y + this.serviceY, center.z);
+        return v3(center.x - 210 + slot * 84, center.y - 91, center.z);
     }
 }

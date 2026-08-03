@@ -30,6 +30,15 @@ export class WeaponRackController extends Component {
     @property({ tooltip: 'Weapon output offset above the machine.' })
     outputOffset = v3(0, 42, 18);
 
+    @property({ type: Node, tooltip: 'Hint1 scene node — HopMoKhoa (Station 1 unlock button) is positioned here.' })
+    hint1Node: Node | null = null;
+
+    @property({ type: Node, tooltip: 'Hint2 scene node — HopMoKhoa clone (Station 2 unlock button) is positioned here.' })
+    hint2Node: Node | null = null;
+
+    @property({ type: Node, tooltip: 'Hint3 scene node — reserved for future use.' })
+    hint3Node: Node | null = null;
+
     private unlock1: Node | null = null;
     private unlock2: Node | null = null;
     private station1Unlocked = false;
@@ -42,13 +51,27 @@ export class WeaponRackController extends Component {
         this.gun1Template && (this.gun1Template.active = false);
         this.gun2Template && (this.gun2Template.active = false);
 
-        if (unlockTemplate?.parent && this.slotGun1 && this.slotGun2) {
+        // Position the original HopMoKhoa at Hint1 (if wired).
+        if (this.unlock1 && this.hint1Node) {
+            this.unlock1.setWorldPosition(this.hint1Node.worldPosition);
+        }
+
+        // Clone a second HopMoKhoa and place it at Hint2 (if wired).
+        if (unlockTemplate?.parent) {
             this.unlock2 = instantiate(unlockTemplate) as Node;
             this.unlock2.name = 'HopMoKhoa_Station2';
             unlockTemplate.parent.addChild(this.unlock2);
-            const offset = unlockTemplate.worldPosition.clone().subtract(this.slotGun1.worldPosition);
-            this.unlock2.setWorldPosition(this.slotGun2.worldPosition.clone().add(offset));
+
+            if (this.hint2Node) {
+                // Place at Hint2 scene node.
+                this.unlock2.setWorldPosition(this.hint2Node.worldPosition);
+            } else if (this.slotGun1 && this.slotGun2) {
+                // Fallback: mirror the Hint1 offset onto slotGun2.
+                const offset = unlockTemplate.worldPosition.clone().subtract(this.slotGun1.worldPosition);
+                this.unlock2.setWorldPosition(this.slotGun2.worldPosition.clone().add(offset));
+            }
         }
+
         if (this.unlock1) this.unlock1.active = false;
         if (this.unlock2) this.unlock2.active = false;
     }

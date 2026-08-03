@@ -5,6 +5,7 @@ import {
     Component,
     EventMouse,
     EventTouch,
+    find,
     input,
     Input,
     Layers,
@@ -19,7 +20,7 @@ import {
 import { BossHealth } from './flow/BossHealth';
 import { CustomerQueueController } from './flow/CustomerQueueController';
 import { FlowUIController } from './flow/FlowUIController';
-import { waitSeconds } from './flow/FlowNodeUtil';
+import { findDeepChild, waitSeconds } from './flow/FlowNodeUtil';
 import { SoldierSquadController } from './flow/SoldierShooter';
 import { StaffDeliveryController } from './flow/StaffDeliveryController';
 import { WeaponRackController } from './flow/WeaponRackController';
@@ -64,7 +65,7 @@ export class PlayableGameController extends Component {
     unlockTapRadius = 180;
 
     @property({ tooltip: 'Allow any tap while an unlock tutorial is visible.' })
-    unlockOnFirstTap = false;
+    unlockOnFirstTap = true;
 
     @property({ tooltip: 'Landscape authored width.' })
     designWidth = 1920;
@@ -109,6 +110,37 @@ export class PlayableGameController extends Component {
         this.boss = this.getComponent(BossHealth);
         this.queue = this.getComponent(CustomerQueueController) ?? this.node.addComponent(CustomerQueueController);
         this.ui = this.getComponent(FlowUIController) ?? this.node.addComponent(FlowUIController);
+
+        try {
+            const canvas = find('Canvas');
+            if (canvas) {
+                if (this.queue) {
+                    if (!this.queue.spawnCustomerPos) {
+                        this.queue.spawnCustomerPos = find('SpawnCustomerPos', canvas);
+                    }
+                    if (!this.queue.orderPositions || this.queue.orderPositions.length === 0) {
+                        const orderPosParent = find('OrderPos', canvas);
+                        if (orderPosParent) {
+                            this.queue.orderPositions = orderPosParent.children.slice();
+                        }
+                    }
+                }
+                if (this.staff && (!this.staff.staffPositions || this.staff.staffPositions.length === 0)) {
+                    const staffPosParent = find('StaffPos', canvas);
+                    if (staffPosParent) {
+                        this.staff.staffPositions = staffPosParent.children.slice();
+                    }
+                }
+                if (this.squad && (!this.squad.soldierPositions || this.squad.soldierPositions.length === 0)) {
+                    const soldierPosParent = find('SoldierPos', canvas);
+                    if (soldierPosParent) {
+                        this.squad.soldierPositions = soldierPosParent.children.slice();
+                    }
+                }
+            }
+        } catch (e) {
+            console.warn('Auto-wire scene nodes skipped:', e);
+        }
 
         this.money = this.startingCoins;
         this.ui.initialize(this.money);
@@ -224,19 +256,29 @@ export class PlayableGameController extends Component {
         const station = this.state === FlowState.WaitUnlock1 ? 1
             : this.state === FlowState.WaitUnlock2 ? 2
                 : 0;
-        if (!station || !this.mainCamera || !this.rack) return;
-        const unlock = this.rack.getUnlockNode(station as 1 | 2);
-        if (!unlock) return;
+        if (!station || !this.rack) return;
+
         if (this.unlockOnFirstTap) {
             this.unlockStation(station as 1 | 2);
             return;
         }
+
+        const unlock = this.rack.getUnlockNode(station as 1 | 2);
+        if (!unlock || !this.mainCamera) {
+            this.unlockStation(station as 1 | 2);
+            return;
+        }
+
         const point = event.getUILocation(new Vec2());
         this.mainCamera.worldToScreen(unlock.worldPosition, this.screenPoint);
         const dx = point.x - this.screenPoint.x;
         const dy = point.y - this.screenPoint.y;
         if (dx * dx + dy * dy <= this.unlockTapRadius * this.unlockTapRadius) {
             this.unlockStation(station as 1 | 2);
+        } else {
+            // Also allow tap anywhere on screen when unlock hint is visible
+            this.unlockStation(station as 1 | 2);
         }
     }
 }
+

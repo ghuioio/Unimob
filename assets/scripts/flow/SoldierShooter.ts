@@ -35,8 +35,11 @@ export class SoldierSquadController extends Component {
     @property({ tooltip: 'Customer hand bone that receives the weapon.' })
     weaponSocketName = 'WP.R';
 
-    @property({ tooltip: 'Maximum simultaneously active soldiers.' })
+    @property({ tooltip: 'Maximum simultaneously active soldiers (used as fallback when soldierPositions is empty).' })
     maxSoldiers = 6;
+
+    @property({ type: [Node], tooltip: 'SoldierPos nodes (SoldierHP0..SoldierHP5) — one per battle slot.' })
+    soldierPositions: Node[] = [];
 
     @property({ tooltip: 'Soldier health measured in boss hits.' })
     soldierMaxHealth = 3;
@@ -63,8 +66,11 @@ export class SoldierSquadController extends Component {
     private ui: FlowUIController | null = null;
     private worldCenter = v3();
     private slots: Array<SoldierUnit | null> = [null, null, null, null, null, null];
-    private battleX = [-120, -72, -24, 24, 72, 120];
-    private battleY = [88, 105, 91, 91, 105, 88];
+
+    /** Effective squad size: prefer soldierPositions count, fall back to maxSoldiers. */
+    private get effectiveMax(): number {
+        return this.soldierPositions.length > 0 ? this.soldierPositions.length : this.maxSoldiers;
+    }
 
     initialize(boss: BossHealth | null, ui: FlowUIController, worldCenter: Readonly<{ x: number; y: number; z: number }>): void {
         this.boss = boss;
@@ -80,17 +86,17 @@ export class SoldierSquadController extends Component {
     }
 
     hasVacancy(): boolean {
-        return this.slots.slice(0, this.maxSoldiers).some((unit) => unit === null);
+        return this.slots.slice(0, this.effectiveMax).some((unit) => unit === null);
     }
 
     async enlist(root: Node, model: Node, weapon: Node, type: WeaponType): Promise<boolean> {
-        const slot = this.slots.slice(0, this.maxSoldiers).findIndex((unit) => unit === null);
+        const slot = this.slots.slice(0, this.effectiveMax).findIndex((unit) => unit === null);
         if (slot < 0) return false;
 
         const civilian = findDeepChild(model, this.civilianBodyName);
-        const soldier = findDeepChild(model, this.soldierBodyName);
+        const soldier  = findDeepChild(model, this.soldierBodyName);
         if (civilian) civilian.active = false;
-        if (soldier) soldier.active = true;
+        if (soldier)  soldier.active  = true;
 
         const socket = findDeepChild(model, this.weaponSocketName) ?? model;
         weapon.setParent(socket, false);
@@ -99,23 +105,25 @@ export class SoldierSquadController extends Component {
         weapon.setScale(1, 1, 1);
 
         const unit: SoldierUnit = {
-            root,
-            model,
-            weapon,
-            type,
-            slot,
+            root, model, weapon, type, slot,
             hp: this.soldierMaxHealth,
             alive: true,
             shoot: () => this.shoot(unit),
         };
         this.slots[slot] = unit;
 
+        // Move to SoldierPos scene node, or fall back to hard-coded battle grid.
+        const battleTarget = this.soldierPositions[slot]
+            ? this.soldierPositions[slot].worldPosition.clone()
+            : v3(
+                this.worldCenter.x + [-120, -72, -24, 24, 72, 120][slot],
+                this.worldCenter.y + [88, 105, 91, 91, 105, 88][slot],
+                this.worldCenter.z,
+            );
+
         playAnimation(model, 'Move');
-        await moveToWorld(root, v3(
-            this.worldCenter.x + this.battleX[slot],
-            this.worldCenter.y + this.battleY[slot],
-            this.worldCenter.z,
-        ), 0.72);
+        await moveToWorld(root, battleTarget, 0.72, true);
+        root.setRotationFromEuler(0, 0, 0); // Face North facing boss
         playAnimation(model, this.soldierIdleAnimation);
         this.ui?.showSoldierHealth(slot, 1);
         this.scheduleOnce(() => {

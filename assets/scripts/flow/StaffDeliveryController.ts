@@ -5,7 +5,7 @@ import { WeaponRackController, WeaponType } from './WeaponRackController';
 
 const { ccclass, property } = _decorator;
 
-/** The single Staff/Chef walks to a machine, manufactures, and delivers every order. */
+/** The single Staff/Chef walks to a machine, manufactures, then moves to the matching StaffPos to deliver. */
 @ccclass('StaffDeliveryController')
 export class StaffDeliveryController extends Component {
     @property({ type: Node, tooltip: 'Staff FBX instance.' })
@@ -32,7 +32,10 @@ export class StaffDeliveryController extends Component {
     @property({ tooltip: 'Where Staff stands relative to a machine.' })
     machineOffset = v3(0, 50, 0);
 
-    @property({ tooltip: 'Where Staff stands relative to the receiving customer.' })
+    @property({ type: [Node], tooltip: 'StaffPos nodes (Order0..Order3) — staff walks to the slot-matching node to deliver the gun.' })
+    staffPositions: Node[] = [];
+
+    @property({ tooltip: 'Fallback offset from the customer position when the slot StaffPos node is not wired.' })
     deliveryOffset = v3(42, -12, 0);
 
     @property({ tooltip: 'Gun position while held by Staff.' })
@@ -60,8 +63,17 @@ export class StaffDeliveryController extends Component {
         playAnimation(this.staff, this.idleAnimation);
     }
 
+    /**
+     * @param customer   Movement-root node of the receiving customer.
+     * @param slot       OrderPos slot index — used to look up the matching StaffPos node.
+     * @param type       Gun type being manufactured.
+     * @param rack       Weapon rack reference.
+     * @param ui         UI controller reference.
+     * @param onDelivered Callback after the gun is handed to the customer.
+     */
     async serve(
         customer: Node,
+        slot: number,
         type: WeaponType,
         rack: WeaponRackController,
         ui: FlowUIController,
@@ -70,6 +82,7 @@ export class StaffDeliveryController extends Component {
         if (this.busy || !this.staff || !this.movementRoot) return null;
         this.busy = true;
 
+        // 1. Walk to the machine and manufacture.
         const machine = rack.getStationPosition(type).add(this.machineOffset);
         playAnimation(this.staff, this.moveAnimation);
         await moveToWorld(this.movementRoot, machine, this.moveDuration);
@@ -83,12 +96,21 @@ export class StaffDeliveryController extends Component {
             return null;
         }
 
+        // 2. Carry gun to the matching StaffPos slot (or fall back to customer offset).
         this.attachToStaff(weapon);
         await waitSeconds(this, 0.12);
         playAnimation(this.staff, this.moveAnimation);
-        await moveToWorld(this.movementRoot, customer.worldPosition.clone().add(this.deliveryOffset), this.moveDuration);
+
+        const deliveryTarget = this.staffPositions[slot]
+            ? this.staffPositions[slot].worldPosition.clone()
+            : customer.worldPosition.clone().add(this.deliveryOffset);
+
+        await moveToWorld(this.movementRoot, deliveryTarget, this.moveDuration, true);
+        this.movementRoot.setRotationFromEuler(0, 0, 0); // Face North towards customer
         playAnimation(this.staff, this.idleAnimation);
         await waitSeconds(this, 0.12);
+
+        // 3. Trigger enlistment (customer → soldier) then return home.
         await onDelivered(weapon);
         await this.returnHome();
         this.busy = false;
@@ -98,7 +120,8 @@ export class StaffDeliveryController extends Component {
     private async returnHome(): Promise<void> {
         if (!this.staff || !this.movementRoot) return;
         playAnimation(this.staff, this.moveAnimation);
-        await moveToWorld(this.movementRoot, this.home, this.moveDuration);
+        await moveToWorld(this.movementRoot, this.home, this.moveDuration, true);
+        this.movementRoot.setRotationFromEuler(0, 0, 180); // Face South at home
         playAnimation(this.staff, this.idleAnimation);
     }
 

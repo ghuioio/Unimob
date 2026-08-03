@@ -148,12 +148,23 @@ export class FlowUIController extends Component {
         }
     }
 
-    private buildHint(name: string, x: number, y: number, text: string): Node {
-        const root = this.marker(name, x, y);
-        const label = this.labelNode('Text', root, text, 20, 280, 48, 0, 0);
-        const outline = label.node.addComponent(LabelOutline);
-        outline.color = new Color(32, 50, 48, 255);
-        outline.width = 4;
+    private buildHint(name: string, fallbackX: number, fallbackY: number, text: string): Node {
+        // Use the designer-placed scene node if it already exists on the Canvas;
+        // otherwise create one at the fallback screen-space position.
+        let root = this.canvas!.getChildByName(name);
+        if (!root) {
+            root = new Node(name);
+            this.canvas!.addChild(root);
+            root.setPosition(fallbackX, fallbackY, 0);
+        }
+        root.layer = UI_LAYER;
+        // Add label + outline only if not already built.
+        if (!root.getChildByName('Text')) {
+            const label = this.labelNode('Text', root, text, 20, 280, 48, 0, 0);
+            const outline = label.node.addComponent(LabelOutline);
+            outline.color = new Color(32, 50, 48, 255);
+            outline.width = 4;
+        }
         return root;
     }
 
