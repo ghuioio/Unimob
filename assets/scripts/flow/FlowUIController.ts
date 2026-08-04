@@ -1,4 +1,4 @@
-import { _decorator, Color, Component, Graphics, Label, LabelOutline, Layers, Node, tween, UITransform, v3 } from 'cc';
+import { _decorator, Color, Component, Graphics, Label, LabelOutline, Layers, Node, tween, UITransform, v3, Vec3 } from 'cc';
 import { WeaponType } from './WeaponRackController';
 
 const { ccclass } = _decorator;
@@ -21,6 +21,10 @@ export class FlowUIController extends Component {
     private hint1: Node | null = null;
     private hint2: Node | null = null;
     private cta: Node | null = null;
+    private bossTarget: Node | null = null;
+    private soldierTargets: Array<Node | null> = [null, null, null, null, null, null];
+    private readonly healthLocalPosition = new Vec3();
+    private readonly healthWorldPosition = new Vec3();
     private built = false;
 
     initialize(startingCoins: number): void {
@@ -56,6 +60,11 @@ export class FlowUIController extends Component {
         if (this.bossBar) this.setBar(this.bossBar, fraction);
     }
 
+    setBossHealthTarget(target: Node | null): void {
+        this.bossTarget = target;
+        this.updateHealthBarPositions();
+    }
+
     showUnlockHint(station: 1 | 2): void {
         const hint = station === 1 ? this.hint1 : this.hint2;
         if (!hint) return;
@@ -78,16 +87,23 @@ export class FlowUIController extends Component {
         return this.playBar(this.machineBars[type - 1], duration);
     }
 
-    showSoldierHealth(slot: number, fraction: number): void {
+    showSoldierHealth(slot: number, fraction: number, target?: Node): void {
         const bar = this.soldierBars[slot];
         if (!bar) return;
+        if (target) this.soldierTargets[slot] = target;
         bar.root.active = true;
         this.setBar(bar, fraction);
+        this.updateHealthBarPositions();
     }
 
     hideSoldierHealth(slot: number): void {
         const bar = this.soldierBars[slot];
         if (bar) bar.root.active = false;
+        this.soldierTargets[slot] = null;
+    }
+
+    update(): void {
+        this.updateHealthBarPositions();
     }
 
     showCta(): void {
@@ -228,6 +244,28 @@ export class FlowUIController extends Component {
     private setBar(bar: ProgressBar, fraction: number): void {
         const value = Math.max(0.001, Math.min(1, fraction));
         tween(bar.fill).to(0.14, { scale: v3(value, 1, 1) }).start();
+    }
+
+    private updateHealthBarPositions(): void {
+        if (this.bossBar && this.bossBar.root.active) {
+            this.positionHealthBar(this.bossBar.root, this.bossTarget, 130);
+        }
+        for (let index = 0; index < this.soldierBars.length; index++) {
+            const bar = this.soldierBars[index];
+            if (bar.root.active) this.positionHealthBar(bar.root, this.soldierTargets[index], 55);
+        }
+    }
+
+    /** Keep a Canvas bar centered over its 3D world-space target. */
+    private positionHealthBar(bar: Node, target: Node | null, yOffset: number): void {
+        if (!target || !this.canvas) return;
+        this.healthWorldPosition.set(target.worldPosition);
+        this.healthWorldPosition.y += yOffset;
+        const parent = bar.parent as (Node & { inverseTransformPoint?: (out: Vec3, point: Vec3) => Vec3 }) | null;
+        if (parent && typeof parent.inverseTransformPoint === 'function') {
+            parent.inverseTransformPoint(this.healthLocalPosition, this.healthWorldPosition);
+            bar.setPosition(this.healthLocalPosition);
+        }
     }
 
     private graphicsNode(name: string, parent: Node): Node {

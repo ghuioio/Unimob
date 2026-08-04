@@ -47,6 +47,9 @@ export class StaffDeliveryController extends Component {
     @property({ tooltip: 'Gun scale while held by Staff.' })
     carriedGunScale = v3(1, 1, 1);
 
+    @property({ tooltip: 'Staff facing angle while delivering a gun.' })
+    deliveryFacingZ = 90;
+
     private home = new Vec3();
     private movementRoot: Node | null = null;
     private busy = false;
@@ -106,7 +109,7 @@ export class StaffDeliveryController extends Component {
             : customer.worldPosition.clone().add(this.deliveryOffset);
 
         await moveToWorld(this.movementRoot, deliveryTarget, this.moveDuration, true);
-        this.movementRoot.setRotationFromEuler(0, 0, 0); // Face North towards customer
+        this.movementRoot.setRotationFromEuler(0, 0, this.deliveryFacingZ);
         playAnimation(this.staff, this.idleAnimation);
         await waitSeconds(this, 0.12);
 

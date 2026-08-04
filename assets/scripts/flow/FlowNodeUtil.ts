@@ -12,7 +12,17 @@ export function findDeepChild(root: Node | null, name: string): Node | null {
 
 export function playAnimation(root: Node | null, clipName: string): void {
     if (!root || !clipName) return;
-    root.getComponent(SkeletalAnimation)?.play(clipName);
+    const animation = root.getComponent(SkeletalAnimation) ?? findSkeletalAnimation(root);
+    animation?.play(clipName);
+}
+
+/** Imported FBX animations often live on an Armature child instead of the prefab root. */
+function findSkeletalAnimation(root: Node): SkeletalAnimation | null {
+    for (const child of root.children) {
+        const animation = child.getComponent(SkeletalAnimation) ?? findSkeletalAnimation(child);
+        if (animation) return animation;
+    }
+    return null;
 }
 
 export function faceToward2D(node: Node, fromWorldPos: Vec3, toWorldPos: Vec3): void {

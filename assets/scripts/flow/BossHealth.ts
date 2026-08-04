@@ -18,6 +18,9 @@ export class BossHealth extends Component {
     @property({ tooltip: 'Boss idle animation.' })
     idleAnimation = 'Boss 1_Idle';
 
+    @property({ tooltip: 'Duration of the one-time spawn animation before switching to idle.' })
+    spawnDuration = 0.75;
+
     @property({ tooltip: 'Boss counterattack animation.' })
     attackAnimation = 'Boss 1_Attack 1';
 
@@ -49,6 +52,8 @@ export class BossHealth extends Component {
         const normal = this.boss.scale.clone();
         this.boss.setScale(v3(normal.x * 0.6, normal.y * 0.6, normal.z * 0.6));
         tween(this.boss).to(0.45, { scale: normal }, { easing: 'backOut' }).start();
+        // Spawn is a one-shot; continue with the looping idle rather than replaying it.
+        this.scheduleOnce(() => this.alive && playAnimation(this.boss, this.idleAnimation), this.spawnDuration);
     }
 
     playAttack(): void {

@@ -144,6 +144,7 @@ export class PlayableGameController extends Component {
 
         this.money = this.startingCoins;
         this.ui.initialize(this.money);
+        this.ui.setBossHealthTarget(this.boss?.boss ?? null);
         this.boss?.initialize((fraction) => this.ui?.setBossHealth(fraction));
         this.rack?.initialize(this.unlockButton);
         this.staff?.initialize();

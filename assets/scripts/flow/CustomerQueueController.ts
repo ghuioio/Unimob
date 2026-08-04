@@ -39,6 +39,9 @@ export class CustomerQueueController extends Component {
     @property({ type: [Node], tooltip: 'OrderPos slots (Order0..Order3) customers walk to (max 4).' })
     orderPositions: Node[] = [];
 
+    @property({ tooltip: 'Customer facing angle after arriving at an order position.' })
+    orderFacingZ = 180;
+
     private deps: QueueDependencies | null = null;
     private template: Node | null = null;
     private slots: Array<CustomerUnit | null> = [null, null, null, null];
@@ -105,9 +108,8 @@ export class CustomerQueueController extends Component {
         model.setPosition(0, 0, 0);
 
         const civilian = findDeepChild(model, this.deps.squad.civilianBodyName);
-        const soldier  = findDeepChild(model, this.deps.squad.soldierBodyName);
         if (civilian) civilian.active = true;
-        if (soldier)  soldier.active  = false;
+        this.deps.squad.hideWeaponVisuals(model);
 
         const unit: CustomerUnit = { root, model, slot, ready: false, inService: false };
         this.slots[slot] = unit;
@@ -116,7 +118,7 @@ export class CustomerQueueController extends Component {
         void moveToWorld(root, this.slotPosition(slot), 0.72, true).then(() => {
             if (!root.isValid) return;
             unit.ready = true;
-            root.setRotationFromEuler(0, 0, 180); // Turn South facing staff/order counter
+            root.setRotationFromEuler(0, 0, this.orderFacingZ); // Turn South facing staff/order counter
             playAnimation(model, 'Idle');
         });
     };
